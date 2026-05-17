@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizMaster - Student Quiz Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="navbar-brand">🎓 QuizMaster</div>
+    <ul class="navbar-menu">
+      <li><a href="#" id="nav-home" class="nav-link" onclick="showHome()">Home</a></li>
+      <li><a href="#" id="nav-dashboard" class="nav-link" onclick="showDashboard()">Dashboard</a></li>
+      <li><a href="#"  id="nav-leaderboard"  class="nav-link" onclick="showLeaderboard()">Leaderboard</a></li>
+      <li><a href="#" id="nav-profile" class="nav-link" onclick="showProfile()">Profile</a></li>
+      <li><a href="#" id="nav-about" class="nav-link" onclick="showAbout()">About</a></li>
+      <li><a href="#" id="nav-logout" class="nav-link hidden" onclick="logout()">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div>
+    <!-- Home Page -->
+    <div id="home-page" class="home-page">
+      <div class="home-content">
+        <h1 class="home-title">🎓 Welcome to QuizMaster</h1>
+        <p class="home-subtitle">Master Your Knowledge, One Quiz at a Time</p>
+        <div class="home-description">
+          <p>QuizMaster is an innovative online learning platform designed to help students test and improve their knowledge across multiple subjects. Whether you're preparing for exams or just want to brush up on your skills, QuizMaster provides an engaging and interactive quiz experience.</p>
+          <div class="features">
+            <div class="feature-item">
+              <span class="feature-icon">📚</span>
+              <h3>Multiple Subjects</h3>
+              <p>Java, SQL, Python, HTML & CSS, JavaScript, C#, Database Design, and more</p>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">⏱️</span>
+              <h3>Timed Quizzes</h3>
+              <p>Dynamic timers keep you engaged and improve your speed and accuracy</p>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">🏆</span>
+              <h3>Leaderboard</h3>
+              <p>Compete with peers and track your progress on the global leaderboard</p>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">📊</span>
+              <h3>Detailed Review</h3>
+              <p>Review your answers and learn from your mistakes instantly</p>
+            </div>
+          </div>
+        </div>
+        <div class="home-buttons">
+          <button id="home-login-btn" class="btn-primary" onclick="showLoginPage()">Login</button>
+          <button id="home-register-btn" class="btn-secondary" onclick="showRegisterPage()">Register</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Login Page -->
+    <div id="login-page" class="login-page hidden">
+      <h2>🎓 Student Login</h2>
+      <input type="text" id="username" placeholder="Enter Username" />
+      <input type="password" id="password" placeholder="Enter Password" />
+      <button onclick="login()">Login</button>
+      <p id="login-error" class="error hidden">Invalid username or password</p>
+      <p class="toggle-text">Don't have an account? <a href="#" onclick="toggleRegister()">Register here</a></p>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register-page" class="login-page hidden">
+      <h2>📝 Student Registration</h2>
+      <input type="text" id="reg-username" placeholder="Choose Username" />
+      <input type="password" id="reg-password" placeholder="Choose Password" />
+      <input type="password" id="reg-confirm-password" placeholder="Confirm Password" />
+      <button onclick="register()">Register</button>
+      <p id="register-error" class="error hidden">Registration failed</p>
+      <p class="toggle-text">Already have an account? <a href="#" onclick="toggleRegister()">Login here</a></p>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="subject-selection hidden">
+      <h2 id="welcomeText">Welcome to the Student Dashboard</h2>
+      <p class="subtitle">Select a subject below to start your quiz</p>
+      <div class="subject-cards">
+          <div class="subject-card" onclick="startQuiz('Java', 1)">
+          <div class="card-icon">☕</div>
+          <div class="card-title">Java</div>
+          <div class="card-description">Master object-oriented programming</div>
+        </div>
+          <div class="subject-card" onclick="startQuiz('SQL', 2)">
+          <div class="card-icon">🧮</div>
+          <div class="card-title">SQL</div>
+          <div class="card-description">Database query fundamentals</div>
+        </div>
+          <div class="subject-card" onclick="startQuiz('Python', 3)">
+          <div class="card-icon">🐍</div>
+          <div class="card-title">Python</div>
+          <div class="card-description">Versatile programming language</div>
+        </div>
+          <div class="subject-card" onclick="startQuiz('HTML/CSS', 4)">
+          <div class="card-icon">🌐</div>
+          <div class="card-title">HTML & CSS</div>
+          <div class="card-description">Web design fundamentals</div>
+        </div>
+          <div class="subject-card" onclick="startQuiz('JavaScript', 5)">
+          <div class="card-icon">✨</div>
+          <div class="card-title">JavaScript</div>
+          <div class="card-description">Interactive web development</div>
+        </div>
+        <div class="subject-card" onclick="startQuiz('C#', 6)">
+          <div class="card-icon">♯</div>
+          <div class="card-title">C#</div>
+          <div class="card-description">Microsoft .NET development</div>
+        </div>
+          <div class="subject-card" onclick="startQuiz('Database', 7)">
+          <div class="card-icon">🗄️</div>
+          <div class="card-title">Database Design</div>
+          <div class="card-description">Data modeling & structure</div>
+        </div>
+          <div class="subject-card" onclick="startQuiz('Git', 8)">
+          <div class="card-icon">🔀</div>
+          <div class="card-title">Git & Version Control</div>
+          <div class="card-description">Collaborative development</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quiz" class="quiz hidden">
+      <div class="quiz-header">
+        <div class="question-wrap">
+          <h2 id="question">Question Text</h2>
+        </div>
+
+        <div class="timer-wrap" aria-hidden="false">
+          <div id="timer" class="timer">⏱ 01:00</div>
+          <div class="timer-bar" style="width:100%"></div>
+        </div>
+      </div>
+
+      <ul>
+        <li><label for="a"><input type="radio" name="answer" id="a" class="answer"><span id="a_text">Answer</span></label></li>
+        <li><label for="b"><input type="radio" name="answer" id="b" class="answer"><span id="b_text">Answer</span></label></li>
+        <li><label for="c"><input type="radio" name="answer" id="c" class="answer"><span id="c_text">Answer</span></label></li>
+        <li><label for="d"><input type="radio" name="answer" id="d" class="answer"><span id="d_text">Answer</span></label></li>
+      </ul>
+
+       <div class="buttons">
+    <button id="prev" onclick="prevQuestion()">Previous</button>
+    <button id="next" onclick="nextQuestion()">Next</button>
+    <button id="submit" class="hidden" onclick="submitQuiz()">Submit Test</button>
+    <button id="quit" class="quit-btn" onclick="quitQuiz()">Quit Test</button>
+  </div>
+    </div>
+
+    <!-- Result Section -->
+    <div id="result" class="result hidden">
+      <h2>Your Result</h2>
+      <p id="scoreText"></p>
+      <button onclick="showReview()">Review Answers</button>
+      <button onclick="showLeaderboard()">View Leaderboard</button>
+      <button onclick="restart()">Back to Dashboard</button>
+    </div>
+
+    <!-- Review Section -->
+    <div id="review" class="review hidden">
+      <h2>Review Answers</h2>
+      <div id="reviewContent"></div>
+      <button onclick="showLeaderboard()">View Leaderboard</button>
+      <button onclick="restart()">Back to Dashboard</button>
+    </div>
+
+    <!-- Leaderboard Section -->
+    <div id="leaderboard" class="leaderboard hidden">
+      <h2>🏆 Leaderboard</h2>
+      <div id="leaderboardContent">showLeaderboard</div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile" class="profile hidden">
+      <h2>👤 Profile</h2>
+      <div class="profile-content">
+        <p><strong>Username:</strong> <span id="profileUsername">Loading...</span></p>
+        <p><strong>Last Login:</strong> <span id="profileLastLogin">Not available</span></p>
+        <p><strong>Total Quizzes Taken:</strong> <span id="profileQuizCount">0</span></p>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="about hidden">
+      <h2>📝 About QuizMaster</h2>
+      <div class="about-content">
+        <p><strong>QuizMaster</strong> is a comprehensive online learning platform designed to help students master multiple programming and technical subjects through interactive quizzes.</p>
+        <h3>Features:</h3>
+        <ul>
+          <li>📚 Multiple programming subjects</li>
+          <li>⏱️ Timed quizzes with dynamic timers</li>
+          <li>🏆 Global leaderboard with score rankings</li>
+          <li>📊 Detailed answer review and feedback</li>
+          <li>🎯 Performance tracking and analytics</li>
+        </ul>
+        <p><strong>Version:</strong> 1.0</p>
+        <p><strong>© 2025 QuizMaster. All rights reserved.</strong></p>
+      </div>
+    </div>
+  </div>
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Student Quiz Portal. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
